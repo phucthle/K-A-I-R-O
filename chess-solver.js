@@ -2085,6 +2085,32 @@
             return path;
         }
 
+        function scrollChildIntoContainer(container, target) {
+            if (!container || !target) return;
+            const cRect = container.getBoundingClientRect();
+            const tRect = target.getBoundingClientRect();
+            if (container.clientHeight <= 0 || container.clientWidth <= 0) return;
+
+            const viewTop = cRect.top + container.clientTop;
+            const viewBottom = viewTop + container.clientHeight;
+            const viewLeft = cRect.left + container.clientLeft;
+            const viewRight = viewLeft + container.clientWidth;
+
+            const padY = Math.min(6, Math.floor(container.clientHeight / 4));
+            if (tRect.top < viewTop + padY) {
+                container.scrollTop -= (viewTop + padY - tRect.top);
+            } else if (tRect.bottom > viewBottom - padY) {
+                container.scrollTop += (tRect.bottom - (viewBottom - padY));
+            }
+
+            const padX = Math.min(6, Math.floor(container.clientWidth / 4));
+            if (tRect.left < viewLeft + padX) {
+                container.scrollLeft -= (viewLeft + padX - tRect.left);
+            } else if (tRect.right > viewRight - padX) {
+                container.scrollLeft += (tRect.right - (viewRight - padX));
+            }
+        }
+
         function updateTreeHighlight() {
             if (prevCurrentBtn) {
                 prevCurrentBtn.classList.remove('is-current');
@@ -2108,8 +2134,8 @@
                     prevOnPathBtns.push(btn);
                 }
             }
-            if (prevCurrentBtn && typeof prevCurrentBtn.scrollIntoView === 'function') {
-                prevCurrentBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            if (prevCurrentBtn) {
+                scrollChildIntoContainer(treeEl, prevCurrentBtn);
             }
         }
 
