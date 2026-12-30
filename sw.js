@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kairo-pwa-v7';
+const CACHE_NAME = 'kairo-pwa-v6';
 const ASSETS = [
     './',
     './index.html',
